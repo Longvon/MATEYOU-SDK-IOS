@@ -1,0 +1,288 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name V19Ring
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import CoreBluetooth
+import CoreFoundation
+import Foundation
+import Security
+import Swift
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@objc final public class RingBle : ObjectiveC::NSObject, CoreBluetooth::CBCentralManagerDelegate, CoreBluetooth::CBPeripheralDelegate {
+  public init(_ service: Swift::String, _ write: Swift::String, _ notify: Swift::String, _ noResponse: Swift::Bool, _ timeoutMs: Swift::Double, _ onValue: @escaping (Swift::String) -> Swift::Void, _ onDevice: @escaping (Swift::String, Swift::String, Swift::Double) -> Swift::Void, _ onDisconnected: @escaping () -> Swift::Void, _ scanService: Swift::String = "", _ connectTimeoutMs: Swift::Double = 8000, _ connectRetries: Swift::Int = 1, _ onStage: @escaping (Swift::String) -> Swift::Void = { _ in }, _ onError: @escaping (Swift::String) -> Swift::Void = { _ in })
+  final public func open(_ done: @escaping (Swift::String) -> Swift::Void)
+  final public func bluetoothState(_ done: @escaping (Swift::String) -> Swift::Void)
+  final public func requestEnableBluetooth(_ done: @escaping (Swift::String) -> Swift::Void)
+  final public func onBluetoothStateChange(_ listen: Swift::Bool, _ listener: @escaping (Swift::String) -> Swift::Void)
+  @objc final public func centralManagerDidUpdateState(_ central: CoreBluetooth::CBCentralManager)
+  final public func recoverConnected(_ done: @escaping (Swift::String) -> Swift::Void)
+  final public func scan(_ done: @escaping (Swift::String) -> Swift::Void)
+  final public func stopScan(_ done: @escaping (Swift::String) -> Swift::Void)
+  @objc final public func centralManager(_ central: CoreBluetooth::CBCentralManager, didDiscover peripheral: CoreBluetooth::CBPeripheral, advertisementData: [Swift::String : Any], rssi RSSI: Foundation::NSNumber)
+  final public func connect(_ id: Swift::String, _ done: @escaping (Swift::String) -> Swift::Void)
+  @objc final public func centralManager(_ central: CoreBluetooth::CBCentralManager, didConnect peripheral: CoreBluetooth::CBPeripheral)
+  @objc final public func centralManager(_ central: CoreBluetooth::CBCentralManager, didFailToConnect peripheral: CoreBluetooth::CBPeripheral, error: (any Swift::Error)?)
+  @objc final public func centralManager(_ central: CoreBluetooth::CBCentralManager, didDisconnectPeripheral peripheral: CoreBluetooth::CBPeripheral, error: (any Swift::Error)?)
+  @objc final public func peripheral(_ peripheral: CoreBluetooth::CBPeripheral, didDiscoverServices error: (any Swift::Error)?)
+  @objc final public func peripheral(_ peripheral: CoreBluetooth::CBPeripheral, didDiscoverCharacteristicsFor service: CoreBluetooth::CBService, error: (any Swift::Error)?)
+  @objc final public func peripheral(_ peripheral: CoreBluetooth::CBPeripheral, didUpdateNotificationStateFor characteristic: CoreBluetooth::CBCharacteristic, error: (any Swift::Error)?)
+  @objc final public func peripheral(_ peripheral: CoreBluetooth::CBPeripheral, didUpdateValueFor characteristic: CoreBluetooth::CBCharacteristic, error: (any Swift::Error)?)
+  final public func write(_ hex: Swift::String, _ done: @escaping (Swift::String) -> Swift::Void)
+  @objc final public func peripheralIsReady(toSendWriteWithoutResponse peripheral: CoreBluetooth::CBPeripheral)
+  @objc final public func peripheral(_ peripheral: CoreBluetooth::CBPeripheral, didWriteValueFor characteristic: CoreBluetooth::CBCharacteristic, error: (any Swift::Error)?)
+  final public func cancelWrite()
+  final public func disconnect(_ done: @escaping (Swift::String) -> Swift::Void)
+  final public func removePairing(_ id: Swift::String, _ done: @escaping (Swift::String) -> Swift::Void)
+  final public func readGattCharacteristic(_ service: Swift::String, _ char: Swift::String, _ done: @escaping (Swift::String) -> Swift::Void)
+  final public func setConnectionPriority(_ level: Swift::Int, _ done: @escaping (Swift::String) -> Swift::Void)
+  final public func dispose()
+  @objc deinit
+}
+public enum RingUserToken {
+  public static let fixedPassword: Swift::String
+  public struct Token {
+    public let accessToken: Swift::String
+    public let expiresIn: Swift::Int
+    public init(accessToken: Swift::String, expiresIn: Swift::Int)
+  }
+  public static func encrypt(_ plaintext: Swift::String) throws -> Swift::String
+  public static func requestUserToken(apiBaseURL: Foundation::URL, username: Swift::String, accessKey: Swift::String, accessSecret: Swift::String, timeout: Foundation::TimeInterval = 15, completion: @escaping (Swift::Result<V19Ring::RingUserToken.V19Ring::Token, any Swift::Error>) -> Swift::Void)
+}
+public enum RingUpload : Swift::String {
+  case base
+  case spo2
+  case temperature
+  case steps
+  case osa
+  public init?(rawValue: Swift::String)
+  public typealias RawValue = Swift::String
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public struct RingCloudFailure : Swift::Error {
+  public let httpStatus: Swift::Int
+  public let businessCode: Swift::Int
+}
+final public class RingCloud {
+  public init(baseURL: Foundation::URL, appName: Swift::String, timeZone: Swift::String, accessKey: Swift::String, accessSecret: Swift::String, language: Swift::String = "", appVersion: Swift::String = "", timeout: Foundation::TimeInterval = 15) throws
+  @objc deinit
+  final public func setUserToken(_ token: Swift::String, expiresInMinutes: Swift::Int) throws
+  final public func clearUserToken()
+  final public func bindDevice(_ deviceMac: Swift::String, completion: @escaping (Swift::Result<Swift::Void, any Swift::Error>) -> Swift::Void)
+  final public func upload(_ kind: V19Ring::RingUpload, deviceMac: Swift::String, rows: [[Swift::String : Any]], firmwareVersion: Swift::String = "", active: Swift::Bool = true, completion: @escaping (Swift::Result<Swift::Void, any Swift::Error>) -> Swift::Void)
+  public struct RingFirmwarePath {
+    public let code: Swift::Int
+    public let msg: Swift::String
+    public let firmwareUrl: Swift::String
+    public init(code: Swift::Int, msg: Swift::String, firmwareUrl: Swift::String)
+  }
+  final public func getFirmwareDownloadPath(deviceMac: Swift::String, versionNum: Swift::String, completion: @escaping (Swift::Result<V19Ring::RingCloud.V19Ring::RingFirmwarePath, any Swift::Error>) -> Swift::Void)
+}
+public struct RingConfig : Swift::Decodable {
+  public var scanServiceUuid: Swift::String?
+  public let serviceUuid: Swift::String
+  public let writeCharacteristicUuid: Swift::String
+  public let notifyCharacteristicUuid: Swift::String
+  public let writeType: Swift::String
+  public let temperatureCommand: Swift::UInt8
+  public let timeoutMs: Swift::Double
+  public let connectTimeoutMs: Swift::Double?
+  public let connectRetries: Swift::Int?
+  public var autoReconnect: Swift::Bool?
+  public var reconnectMaxAttempts: Swift::Int?
+  public var reconnectBaseDelayMs: Swift::Double?
+  public var reconnectMaxDelayMs: Swift::Double?
+  public let measurementTimeoutMs: Swift::Double
+  public let maxWriteBytes: Swift::Int
+  public let historyLayout: Swift::String
+  public let historyLengthMode: Swift::String
+  public let allowFactoryCommands: Swift::Bool
+  public static func load(_ json: Foundation::Data) throws -> V19Ring::RingConfig
+  public func validate() throws
+  public init(from decoder: any Swift::Decoder) throws
+}
+public struct RingError : Swift::Error, Foundation::LocalizedError {
+  public let message: Swift::String
+  public init(_ message: Swift::String)
+  public var errorDescription: Swift::String? {
+    get
+  }
+}
+public struct RingPacket {
+  public let command: Swift::UInt8
+  public let sequence: Swift::UInt8
+  public let raw: [Swift::UInt8]
+  public var kind: Swift::String
+  public var status: Swift::String
+  public var payload: [Swift::UInt8]
+  public var values: [Swift::String : Swift::Double]
+  public var samples: [Swift::UInt32]
+  public var warning: Swift::String
+  public var errorName: Swift::String
+}
+public struct RingFirmwareInfo {
+  public let version: Swift::String
+  public let segments: [Swift::UInt8]
+  public let serial: [Swift::UInt8]
+  public let source: Swift::String
+  public init(version: Swift::String, segments: [Swift::UInt8], serial: [Swift::UInt8], source: Swift::String = "0x64")
+}
+public struct RingDeviceInfoStrings {
+  public let firmwareRevision: Swift::String
+  public let hardwareRevision: Swift::String
+  public let softwareRevision: Swift::String
+  public init(firmwareRevision: Swift::String, hardwareRevision: Swift::String, softwareRevision: Swift::String)
+}
+public enum RingConnectionPriority {
+  public static let high: Swift::Int
+  public static let balanced: Swift::Int
+  public static let lowPower: Swift::Int
+}
+public enum RingDisUuid {
+  public static let service: Swift::String
+  public static let firmware: Swift::String
+  public static let hardware: Swift::String
+  public static let software: Swift::String
+}
+public func parseFirmwareInfo(_ packet: V19Ring::RingPacket) throws -> V19Ring::RingFirmwareInfo
+public struct RingRealtimeSnapshot {
+  public let command: Swift::UInt8
+  public let sequence: Swift::UInt8
+  public let status: Swift::String
+  public let bpm: Swift::Double
+  public let spo2: Swift::Double
+  public let motion: Swift::Double
+  public let perfusionIndex: Swift::Double
+  public let receivedAtMs: Swift::Double
+  public let raw: [Swift::UInt8]
+}
+public func updateRealtimeSnapshot(_ previous: V19Ring::RingRealtimeSnapshot?, _ p: V19Ring::RingPacket, _ receivedAtMs: Swift::Double) -> V19Ring::RingRealtimeSnapshot?
+public func measurementStatusName(_ code: Swift::Int) -> Swift::String
+public func isMeasurementError(_ code: Swift::Int) -> Swift::Bool
+public func isMeasurementProgress(_ code: Swift::Int) -> Swift::Bool
+public func applyMeasurementStatus(_ p: inout V19Ring::RingPacket, _ code: Swift::Int, _ valueKeys: [Swift::String])
+final public class RingCommands {
+  public init(_ config: V19Ring::RingConfig)
+  final public func frame(_ command: Swift::UInt8, _ sequence: Swift::UInt8 = 0, _ payload: [Swift::UInt8] = []) -> [Swift::UInt8]
+  final public func setTime(seconds: Swift::UInt32, timezoneHours: Swift::Int) throws -> [Swift::UInt8]
+  final public func getTemperature() -> [Swift::UInt8]
+  final public func setMeasurementModes(_ flags: [Swift::UInt8]) throws -> [Swift::UInt8]
+  final public func getHistory(_ type: Swift::UInt8) throws -> [Swift::UInt8]
+  final public func deleteHistory(_ type: Swift::UInt8) throws -> [Swift::UInt8]
+  final public func stopMeasurement(_ type: Swift::UInt8) throws -> [Swift::UInt8]
+  final public func startGreenLight(_ hz: Swift::UInt8) throws -> [Swift::UInt8]
+  final public func inheritActivity(steps: Swift::Double, distanceKm: Swift::Double, caloriesKcal: Swift::Double) throws -> [Swift::UInt8]
+  final public func factory(_ command: Swift::UInt8, _ payload: [Swift::UInt8] = []) throws -> [Swift::UInt8]
+  final public func getTime() -> [Swift::UInt8]
+  final public func getDeviceTime() -> [Swift::UInt8]
+  final public func getVersion() -> [Swift::UInt8]
+  final public func stopPpg() -> [Swift::UInt8]
+  final public func getPpgFiles() -> [Swift::UInt8]
+  final public func startBloodGlucose() -> [Swift::UInt8]
+  final public func getBloodGlucoseCount() -> [Swift::UInt8]
+  final public func getBloodGlucoseSample() -> [Swift::UInt8]
+  final public func getBattery() -> [Swift::UInt8]
+  final public func getRespiration() -> [Swift::UInt8]
+  final public func getTouch() -> [Swift::UInt8]
+  final public func getSleepWindow() -> [Swift::UInt8]
+  final public func commTest() -> [Swift::UInt8]
+  final public func getHeartRate() -> [Swift::UInt8]
+  final public func getSpO2() -> [Swift::UInt8]
+  final public func getActivity() -> [Swift::UInt8]
+  final public func getHrv() -> [Swift::UInt8]
+  final public func getDeviceInfo() -> [Swift::UInt8]
+  final public func getMeasurementModes() -> [Swift::UInt8]
+  final public func getHistoryCounts() -> [Swift::UInt8]
+  final public func getRriHistory() -> [Swift::UInt8]
+  final public func deleteRriHistory() -> [Swift::UInt8]
+  final public func factoryReset() -> [Swift::UInt8]
+  final public func flightMode() -> [Swift::UInt8]
+  final public func unbind() -> [Swift::UInt8]
+  final public func enterOsahs() -> [Swift::UInt8]
+  final public func exitOsahs() -> [Swift::UInt8]
+  final public func enterSport() -> [Swift::UInt8]
+  final public func exitSport() -> [Swift::UInt8]
+  final public func getCurrentMode() -> [Swift::UInt8]
+  final public func getModeHistory() -> [Swift::UInt8]
+  final public func clearModeHistory() -> [Swift::UInt8]
+  final public func startRealtime() -> [Swift::UInt8]
+  final public func stopRealtime() -> [Swift::UInt8]
+  final public func quickCheck() -> [Swift::UInt8]
+  final public func getAcceleration() -> [Swift::UInt8]
+  final public func startRedInfraredLight() -> [Swift::UInt8]
+  final public func stopRedInfraredLight() -> [Swift::UInt8]
+  @objc deinit
+}
+public enum RingProtocol {
+  public static func hex(_ bytes: [Swift::UInt8]) -> Swift::String
+  public static func fromHex(_ text: Swift::String) throws -> [Swift::UInt8]
+  public static func u16(_ b: [Swift::UInt8], _ i: Swift::Int) -> Swift::UInt32
+  public static func u32(_ b: [Swift::UInt8], _ i: Swift::Int) -> Swift::UInt32
+  public static func green(_ b: [Swift::UInt8]) throws -> V19Ring::RingPacket
+  public static func decode(_ b: [Swift::UInt8], _ config: V19Ring::RingConfig) throws -> V19Ring::RingPacket
+}
+public enum RingLogLevel : Swift::Int {
+  case debug
+  case info
+  case warn
+  case error
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+public struct RingLogEntry {
+  public let timeMs: Swift::Int64
+  public let level: V19Ring::RingLogLevel
+  public let scope: Swift::String
+  public let message: Swift::String
+  public init(timeMs: Swift::Int64, level: V19Ring::RingLogLevel, scope: Swift::String, message: Swift::String)
+}
+public typealias RingLogSink = (V19Ring::RingLogEntry) -> Swift::Void
+final public class RingSdk {
+  final public let config: V19Ring::RingConfig
+  final public let commands: V19Ring::RingCommands
+  final public var onPacket: ((V19Ring::RingPacket) -> Swift::Void)?
+  final public var onDevice: ((Swift::String, Swift::String, Swift::Double) -> Swift::Void)?
+  final public var onState: ((Swift::String) -> Swift::Void)?
+  final public var onError: ((Swift::String) -> Swift::Void)?
+  final public var onLog: ((Swift::String, Swift::String) -> Swift::Void)?
+  final public var onOsaRealtimeEnd: ((Swift::String) -> Swift::Void)?
+  final public func setLogSink(_ sink: V19Ring::RingLogSink?, minLevel: V19Ring::RingLogLevel = .info)
+  final public func logEvent(_ level: V19Ring::RingLogLevel, scope: Swift::String, message: Swift::String)
+  public init(config: V19Ring::RingConfig) throws
+  final public func open(_ done: @escaping (Swift::String) -> Swift::Void)
+  final public func bluetoothState(_ done: @escaping (Swift::String) -> Swift::Void)
+  final public func requestEnableBluetooth(_ done: @escaping (Swift::String) -> Swift::Void)
+  final public func onBluetoothStateChange(_ listen: Swift::Bool, _ listener: @escaping (Swift::String) -> Swift::Void)
+  final public func scan(durationMs: Swift::Double = 10000, _ done: @escaping (Swift::String) -> Swift::Void)
+  final public func stopScan(_ done: @escaping (Swift::String) -> Swift::Void)
+  final public func connect(_ id: Swift::String, _ done: @escaping (Swift::String) -> Swift::Void)
+  final public func request(_ bytes: [Swift::UInt8], _ done: @escaping (Swift::Result<[V19Ring::RingPacket], any Swift::Error>) -> Swift::Void)
+  final public func getFirmwareVersion(_ done: @escaping (Swift::Result<V19Ring::RingFirmwareInfo, any Swift::Error>) -> Swift::Void)
+  final public func getDeviceInfoStrings(_ done: @escaping (Swift::Result<V19Ring::RingDeviceInfoStrings, any Swift::Error>) -> Swift::Void)
+  final public func setConnectionPriority(_ level: Swift::Int, _ done: @escaping (Swift::String) -> Swift::Void)
+  final public func getRealtimeSnapshot() -> V19Ring::RingRealtimeSnapshot?
+  final public var isOsaRealtimeActive: Swift::Bool {
+    get
+  }
+  final public func osaRealtimeRemainingMs() -> Swift::Double
+  final public func startOsaRealtime(durationMs: Swift::Double = 36_000_000, _ done: @escaping (Swift::String) -> Swift::Void)
+  final public func stopOsaRealtime(_ done: @escaping (Swift::String) -> Swift::Void)
+  final public func disconnect(_ done: @escaping (Swift::String) -> Swift::Void = { _ in })
+  final public func startGreenLight(_ hz: Swift::UInt8, _ done: @escaping (Swift::String) -> Swift::Void)
+  final public func stopGreenLight(_ done: @escaping (Swift::String) -> Swift::Void)
+  final public func dispose()
+  @objc deinit
+}
+extension V19Ring::RingUpload : Swift::Equatable {}
+extension V19Ring::RingUpload : Swift::Hashable {}
+extension V19Ring::RingUpload : Swift::RawRepresentable {}
+extension V19Ring::RingLogLevel : Swift::Equatable {}
+extension V19Ring::RingLogLevel : Swift::Hashable {}
+extension V19Ring::RingLogLevel : Swift::RawRepresentable {}

@@ -1,0 +1,39 @@
+V19Ring iOS SDK 二进制交付清单
+===============================
+
+delivery date   : 2026-12-14
+artifact        : V19Ring.xcframework
+product         : V19Ring
+version         : 0.5.3
+form            : binary XCFramework (no Swift implementation source)
+min iOS         : 15.0 (XCFramework built with Xcode 27.2)
+swift tools     : 5.9 (interface language mode 5)
+toolchain       : Xcode 27.2 / Swift 6.4.2 (macOS)
+slices          : ios-arm64, ios-simulator (arm64 + x86_64)
+interface       : 6 .swiftinterface file(s)
+xcframework sha : c219694edb0c0d2a98b748a536074089e8e1c88d0c3c8e5b9e32f1a33b289d9f
+
+Dependencies
+------------
+No third-party dependencies. System frameworks: Foundation, CoreBluetooth, CoreFoundation, UIKit.
+
+Included
+--------
+V19Ring.xcframework, config templates, iOS integration/API/feature docs,
+bilingual external docs (docs/zh-CN + docs/en, 01-10 + README), minimal Swift example,
+bilingual delivery notes (README.md / README.en.md).
+
+Note
+----
+0.5.3 Token chain reliability fix applies to the UTS shared layer only. The iOS native
+facade already has a 15s timeout and is unaffected; this binary is implementation-identical
+to 0.5.2 with the version number aligned to 0.5.3.
+
+Excluded deliberately
+---------------------
+Swift implementation sources (RingSdk/RingBle/RingCloud/RingProtocol.swift),
+XCTest sources and protocol vectors, channel credentials, signing certificates, local SDK paths.
+
+Verification
+------------
+Run: shasum -a 256 -c SHA256SUMS.txt (macOS) / sha256sum -c SHA256SUMS.txt (Linux)
