@@ -1,0 +1,30 @@
+V19Ring iOS SDK 二进制交付清单
+===============================
+
+artifact        : V19Ring.xcframework
+product         : V19Ring
+version         : 0.5.5
+form            : binary XCFramework (no Swift implementation source)
+min iOS         : 15.0 (XCFramework built with Xcode 27.2)
+swift tools     : 5.9 (interface language mode 5)
+toolchain       : Xcode 27.2 / Swift 6.4.2 (macOS)
+slices          : ios-arm64, ios-simulator (arm64 + x86_64)
+interface       : 6 .swiftinterface file(s)
+xcframework sha : e19000b6a423463ce6766be41c6e02994efb8231ab4275471ce11a1b62f08819
+
+Dependencies
+------------
+No third-party dependencies. System frameworks: Foundation, CoreBluetooth, CoreFoundation, UIKit.
+
+Included
+--------
+V19Ring.xcframework, config templates, integration/API/feature docs, minimal Swift example.
+
+Excluded deliberately
+---------------------
+Swift implementation sources (RingSdk/RingBle/RingCloud/RingProtocol.swift),
+XCTest sources and protocol vectors, channel credentials, signing certificates, local SDK paths.
+
+Verification
+------------
+Run: shasum -a 256 -c SHA256SUMS.txt (macOS) / sha256sum -c SHA256SUMS.txt (Linux)
